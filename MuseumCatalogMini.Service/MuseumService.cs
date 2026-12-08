@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MuseumCatalogMini.Data;
+using MuseumCatalogMini.Data.Entities;
 using MuseumCatalogMini.Services.Contracts;
 using MuseumCatalogMini.Services.DTOs.Museums;
 
@@ -30,5 +31,26 @@ public class MuseumService : IMuseumService
                 ExhibitionCount = m.Exhibitions.Count
             })
             .ToListAsync();
+    }
+
+    public async Task CreateAsync(MuseumCreateDto dto)
+    {
+        var museum = new Museum
+        {
+            MuseumId = Guid.NewGuid(),
+            Name = dto.Name.Trim(),
+            Region = dto.Region.Trim(),
+            Type = dto.Type.Trim(),
+            EntryTax = dto.EntryTax,
+            Description = dto.Description ?? string.Empty
+        };
+
+        _db.Museums.Add(museum);
+        await _db.SaveChangesAsync();
+    }
+
+    public Task<bool> NameExistsAsync(string name, string region)
+    {
+        return _db.Museums.AnyAsync(m => m.Name == name && m.Region == region);
     }
 }
