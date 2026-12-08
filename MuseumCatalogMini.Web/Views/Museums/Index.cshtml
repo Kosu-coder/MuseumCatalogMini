@@ -1,0 +1,42 @@
+﻿@using MuseumCatalogMini.Web.Models.Museums
+@model MuseumsIndexViewModel
+@{
+    ViewData["Title"] = "Музеи";
+}
+
+<h1>Музеи</h1>
+
+@if (!Model.Museums.Any())
+{
+    <p>Все още няма добавени музеи.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Име</th>
+                <th>Област</th>
+                <th>Тип</th>
+                <th>Вход (лв.)</th>
+                <th>Експонати</th>
+                <th>Уредници</th>
+                <th>Изложби</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var museum in Model.Museums)
+            {
+                <tr>
+                    <td>@museum.Name</td>
+                    <td>@museum.Region</td>
+                    <td>@museum.Type</td>
+                    <td>@museum.EntryTax.ToString("0.00")</td>
+                    <td>@museum.ExhibitCount</td>
+                    <td>@museum.CuratorCount</td>
+                    <td>@museum.ExhibitionCount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
