@@ -37,7 +37,7 @@ public class MuseumDbContext : DbContext
             entity.Property(e => e.Title).IsRequired().HasMaxLength(150);
             entity.Property(e => e.Period).HasMaxLength(80);
             entity.Property(e => e.Description).HasMaxLength(1000);
-            entity.Property(e => e.Category).HasConversion<int>().HasDefaultValue(ExhibitCategory.Other);
+            entity.Property(e => e.Category).HasConversion<int>();
 
             entity.HasOne(e => e.Museum)
                 .WithMany(m => m.Exhibits)
@@ -47,12 +47,12 @@ public class MuseumDbContext : DbContext
             entity.HasOne(e => e.Exhibition)
                 .WithMany(ex => ex.Exhibits)
                 .HasForeignKey(e => e.ExhibitionId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.ClientSetNull);
 
             entity.HasOne(e => e.Department)
                 .WithMany(d => d.Exhibits)
                 .HasForeignKey(e => e.DepartmentId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
         modelBuilder.Entity<Curator>(entity =>
