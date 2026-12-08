@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MuseumCatalogMini.Data;
 using MuseumCatalogMini.Services;
@@ -11,13 +12,18 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        builder.Services.AddControllersWithViews();
+        builder.Services.AddControllersWithViews(options =>
+        {
+            options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+        });
 
         builder.Services.AddDbContext<MuseumDbContext>(options =>
             options.UseSqlServer(
                 builder.Configuration.GetConnectionString("DefaultConnection")));
 
         builder.Services.AddScoped<IMuseumService, MuseumService>();
+
+        builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
 
         var app = builder.Build();
 

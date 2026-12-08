@@ -1,0 +1,49 @@
+﻿@model MuseumCatalogMini.Web.Models.Museums.MuseumCreateViewModel
+
+@{
+    ViewData["Title"] = "Добавяне на музей";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-controller="Museums" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Region" class="form-label"></label>
+        <input asp-for="Region" class="form-control" />
+        <span asp-validation-for="Region" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Type" class="form-label"></label>
+        <input asp-for="Type" class="form-control" />
+        <div class="form-text">Исторически, Художествен, Археологически, Етнографски, Природонаучен или Технически</div>
+        <span asp-validation-for="Type" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EntryTax" class="form-label"></label>
+        <input asp-for="EntryTax" class="form-control" />
+        <span asp-validation-for="EntryTax" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Добави музей</button>
+    <a asp-action="Index" class="btn btn-secondary">Към списъка</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

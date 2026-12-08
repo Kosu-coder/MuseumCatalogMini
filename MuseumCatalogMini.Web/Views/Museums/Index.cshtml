@@ -6,6 +6,8 @@
 
 <h1>Музеи</h1>
 
+<a asp-controller="Museums" asp-action="Create" class="btn btn-primary mb-3">Добави музей</a>
+
 @if (!Model.Museums.Any())
 {
     <p>Все още няма добавени музеи.</p>

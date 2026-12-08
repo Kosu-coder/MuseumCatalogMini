@@ -4,5 +4,5 @@ namespace MuseumCatalogMini.Web.Models.Museums;
 
 public class MuseumsIndexViewModel
 {
-    public string? Description { get; set; }
+    public IReadOnlyList<MuseumListDto> Museums { get; set; } = new List<MuseumListDto>();
 }

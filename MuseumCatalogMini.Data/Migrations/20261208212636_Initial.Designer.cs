@@ -12,7 +12,7 @@ using MuseumCatalogMini.Data;
 namespace MuseumCatalogMini.Data.Migrations
 {
     [DbContext(typeof(MuseumDbContext))]
-    [Migration("20261208202822_Initial")]
+    [Migration("20261208212636_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
