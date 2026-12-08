@@ -21,6 +21,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\MuseumCatalogMini.Data\MuseumCatalogMini.Data.csproj" />
+		<ProjectReference Include="..\MuseumCatalogMini.Service\MuseumCatalogMini.Service.csproj" />
 	</ItemGroup>
 
 </Project>

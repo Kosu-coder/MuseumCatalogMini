@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MuseumCatalogMini.Data\MuseumCatalogMini.Data.csproj" />
-    <ProjectReference Include="..\MuseumCatalogMini.Web\MuseumCatalogMini.Web.csproj" />
   </ItemGroup>
 
 </Project>
